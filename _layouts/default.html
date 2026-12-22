@@ -69,6 +69,183 @@
       <main id="main-content">
         {{ content }}
       </main>
+
+      {% capture start_here_raw %}https://raw.githubusercontent.com/afomi/livewallet/main/start-here.livemd{% endcapture %}
+      {% capture run_url %}https://livebook.dev/run?url={{ start_here_raw | url_encode }}{% endcapture %}
+      <footer
+        class="border-t border-gray-200 bg-gray-50"
+      >
+        <div
+          class="mx-auto max-w-7xl px-6 py-16 lg:px-8"
+        >
+          <div
+            class="grid grid-cols-1 gap-12 md:grid-cols-12"
+          >
+            <div
+              class="md:col-span-5"
+            >
+              <a
+                href="/"
+                class="inline-flex items-center gap-2.5"
+              >
+                <img
+                  class="h-8 w-auto"
+                  src="/assets/images/livewallet-logo.svg"
+                  alt=""
+                >
+                <span
+                  class="text-lg font-semibold tracking-tight text-gray-900"
+                >
+                  LiveWallet
+                </span>
+              </a>
+              <p
+                class="mt-4 max-w-sm text-base/7 text-gray-600"
+              >
+                Elixir Livebook notebooks that together form a working bitcoin wallet.
+              </p>
+              <div
+                class="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3"
+              >
+                <a
+                  href="{{ run_url }}"
+                  class="rounded-md bg-indigo-600 px-3.5 py-2.5 text-sm font-semibold text-white shadow-xs hover:bg-indigo-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
+                >
+                  Run in Livebook
+                  <span aria-hidden="true">→</span>
+                </a>
+                <a
+                  href="{{ site.livewallet_repo }}"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center gap-1 text-sm/6 font-semibold text-gray-900 hover:text-indigo-600"
+                >
+                  View the source
+                  <span aria-hidden="true">↗</span>
+                  <span class="sr-only">(opens in a new tab)</span>
+                </a>
+              </div>
+            </div>
+            <div
+              class="grid grid-cols-2 gap-8 sm:grid-cols-3 md:col-span-7"
+            >
+              <div>
+                <h3
+                  class="text-sm/6 font-semibold text-gray-900"
+                >
+                  The notebooks
+                </h3>
+                <ul
+                  class="mt-4 space-y-3 text-sm/6 text-gray-600"
+                >
+                  <li>
+                    <a
+                      href="/#get-started"
+                      class="hover:text-gray-900"
+                    >
+                      Get started
+                    </a>
+                  </li>
+                  <li>
+                    <a
+                      href="/#bridge"
+                      class="hover:text-gray-900"
+                    >
+                      How the concepts fit together
+                    </a>
+                  </li>
+                  <li>
+                    <a
+                      href="/#tutorial"
+                      class="hover:text-gray-900"
+                    >
+                      Every notebook
+                    </a>
+                  </li>
+                  <li>
+                    <a
+                      href="/#support"
+                      class="hover:text-gray-900"
+                    >
+                      Send your first transaction
+                    </a>
+                  </li>
+                </ul>
+              </div>
+              <div>
+                <h3
+                  class="text-sm/6 font-semibold text-gray-900"
+                >
+                  The book
+                </h3>
+                <ul
+                  class="mt-4 space-y-3 text-sm/6 text-gray-600"
+                >
+                  <li>
+                    <a
+                      href="https://using-bitcoin.com/"
+                      class="hover:text-gray-900"
+                    >
+                      Read it free online
+                      <span aria-hidden="true">↗</span>
+                    </a>
+                  </li>
+                  <li>
+                    <a
+                      href="https://using-bitcoin.com/buy/"
+                      class="hover:text-gray-900"
+                    >
+                      Buy the paperback
+                      <span aria-hidden="true">↗</span>
+                    </a>
+                  </li>
+                </ul>
+              </div>
+              <div>
+                <h3
+                  class="text-sm/6 font-semibold text-gray-900"
+                >
+                  The author
+                </h3>
+                <ul
+                  class="mt-4 space-y-3 text-sm/6 text-gray-600"
+                >
+                  <li>
+                    <a
+                      href="https://ryanwold.net"
+                      class="hover:text-gray-900"
+                    >
+                      Ryan Wold
+                      <span aria-hidden="true">↗</span>
+                    </a>
+                  </li>
+                  <li>
+                    <a
+                      href="{{ site.livewallet_repo }}/issues/new"
+                      class="hover:text-gray-900"
+                    >
+                      Open an issue
+                      <span aria-hidden="true">↗</span>
+                    </a>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <div
+            class="mt-12 flex flex-col gap-3 border-t border-gray-200 pt-8 text-xs/6 text-gray-500 sm:flex-row sm:items-center sm:justify-between"
+          >
+            <p>
+              © {{ site.time | date: "%Y" }} Ryan Wold.
+              Published by Civic Studio.
+            </p>
+            <p>
+              Every notebook runs on testnet first.
+              Mainnet is an explicit opt-in.
+            </p>
+          </div>
+        </div>
+      </footer>
     </div>
 
   </body>
