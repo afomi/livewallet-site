@@ -1,6 +1,9 @@
 # livewallet-site
 
-Jekyll site for livewallet.app, deployed to S3 behind CloudFront by GitHub Actions on push to `main`.
+Jekyll site for livewallet.app, deployed by GitHub Actions on push to `main`.
+The site is moving from S3 behind CloudFront to GitHub Pages, where using-bitcoin.com already runs.
+Until DNS moves, every push publishes the same build to both hosts; CloudFront serves visitors today.
+DNS lives in `~/workspace/infra/dns/livewallet-app` (cutover requested 2026-12-22); once it has moved, remove the S3 steps from the workflow and this paragraph's transition notes.
 Build with `bundle exec jekyll build`; success is the `done in N seconds` line.
 
 This site promotes the book *Using Bitcoin*, and nothing more of the book lives here.
@@ -39,5 +42,5 @@ Keep the `width` and `height` attributes on the `<img>` tags in sync with the fi
 ## Pages
 
 Give every page a trailing-slash `permalink:` (`/bitcoin-book/`).
-The S3 website endpoint serves `bitcoin-book/index.html` at `/bitcoin-book/` but does not map `/bitcoin-book` to `bitcoin-book.html`.
-The one exception is `404.html`, which keeps its filename so a CloudFront custom error response can point at `/404.html`.
+The S3 website endpoint serves `bitcoin-book/index.html` at `/bitcoin-book/` but does not map `/bitcoin-book` to `bitcoin-book.html`; GitHub Pages redirects `/bitcoin-book` to the same directory.
+The one exception is `404.html`, which keeps its filename because GitHub Pages serves `/404.html` for unknown paths.
