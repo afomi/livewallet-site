@@ -5,7 +5,8 @@ Build with `bundle exec jekyll build`; success is the `done in N seconds` line.
 
 This site promotes the book *Using Bitcoin*, and nothing more of the book lives here.
 The book is produced in `~/workspace/bitcoin-book` (LaTeX, `build.sh`) and read and sold at using-bitcoin.com (`~/workspace/using-bitcoin-website`, which holds the web edition, the sales page at `/buy/`, the draft PDFs and the download gate).
-This repo holds the homepage promotion, the two cover images, and two redirects: `/book/` to `https://using-bitcoin.com/buy/` and `/bitcoin-book/` to `https://using-bitcoin.com/`.
+This repo holds the homepage promotion, the two cover images, and one redirect: `/bitcoin-book/` to `https://using-bitcoin.com/`.
+There is no `/book/` page here; the homepage links straight to using-bitcoin.com.
 Changes to the promotion on this homepage happen here; changes to the sales page, the book's content or its web edition happen there.
 
 Ruby is pinned to the minor version (4.0), not an exact patch, in three places that move together: `Gemfile`, `.github/workflows/build-and-deploy.yml` and `README.md`.
@@ -37,6 +38,6 @@ Keep the `width` and `height` attributes on the `<img>` tags in sync with the fi
 
 ## Pages
 
-Give every page a trailing-slash `permalink:` (`/book/`, `/bitcoin-book/`).
-The S3 website endpoint serves `book/index.html` at `/book/` but does not map `/book` to `book.html`.
+Give every page a trailing-slash `permalink:` (`/bitcoin-book/`).
+The S3 website endpoint serves `bitcoin-book/index.html` at `/bitcoin-book/` but does not map `/bitcoin-book` to `bitcoin-book.html`.
 The one exception is `404.html`, which keeps its filename so a CloudFront custom error response can point at `/404.html`.
