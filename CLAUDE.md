@@ -3,10 +3,10 @@
 Jekyll site for livewallet.app, deployed to S3 behind CloudFront by GitHub Actions on push to `main`.
 Build with `bundle exec jekyll build`; success is the `done in N seconds` line.
 
-This site is where the book *Using Bitcoin* is sold, and nothing more of the book lives here.
-The book is produced in `~/workspace/bitcoin-book` (LaTeX, `build.sh`) and read online at using-bitcoin.com (`~/workspace/using-bitcoin-website`, which holds the web edition, the draft PDFs and the download gate).
-This repo holds the sales page (`/book/`, with `/bitcoin-book` redirecting to it), the homepage promotion, and the two cover images.
-Changes to what a buyer sees happen here; changes to the book's content or its web edition happen there.
+This site promotes the book *Using Bitcoin*, and nothing more of the book lives here.
+The book is produced in `~/workspace/bitcoin-book` (LaTeX, `build.sh`) and read and sold at using-bitcoin.com (`~/workspace/using-bitcoin-website`, which holds the web edition, the sales page at `/buy/`, the draft PDFs and the download gate).
+This repo holds the homepage promotion, the two cover images, and two redirects: `/book/` to `https://using-bitcoin.com/buy/` and `/bitcoin-book/` to `https://using-bitcoin.com/`.
+Changes to the promotion on this homepage happen here; changes to the sales page, the book's content or its web edition happen there.
 
 Ruby is pinned to the minor version (4.0), not an exact patch, in three places that move together: `Gemfile`, `.github/workflows/build-and-deploy.yml` and `README.md`.
 
