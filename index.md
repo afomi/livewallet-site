@@ -687,13 +687,16 @@ description: "Learn Bitcoin by using Bitcoin. Run the LiveWallet Elixir Livebook
     <div
       class="mt-10 flex items-center gap-x-6 lg:mt-2 lg:shrink-0"
     >
-      <a
-        href="javascript:toggleModal();"
-        class="rounded-md bg-indigo-600 px-3.5 py-2.5 text-sm font-semibold text-white shadow-xs hover:bg-indigo-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
+      <button
+        type="button"
+        onclick="toggleModal()"
+        aria-haspopup="dialog"
+        aria-controls="support-modal"
+        class="cursor-pointer rounded-md bg-indigo-600 px-3.5 py-2.5 text-sm font-semibold text-white shadow-xs hover:bg-indigo-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
       >
         Send your first transaction here
         <span aria-hidden="true">→</span>
-      </a>
+      </button>
     </div>
   </div>
 </div>

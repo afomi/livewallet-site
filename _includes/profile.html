@@ -7,6 +7,8 @@
 >
   <div
     class="fixed inset-0 bg-gray-500/75 transition-opacity"
+    onclick="toggleModal()"
+    aria-hidden="true"
   ></div>
 
   <div
@@ -129,12 +131,13 @@
         <div
           class="mt-5 sm:mt-6"
         >
-          <a
-            href="javascript:toggleModal();"
-            class="inline-flex w-full justify-center rounded-md bg-indigo-600 px-3 py-2 text-sm font-semibold text-white shadow-xs hover:bg-indigo-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
+          <button
+            type="button"
+            onclick="toggleModal()"
+            class="inline-flex w-full cursor-pointer justify-center rounded-md bg-indigo-600 px-3 py-2 text-sm font-semibold text-white shadow-xs hover:bg-indigo-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
           >
             Close
-          </a>
+          </button>
         </div>
       </div>
     </div>
@@ -156,12 +159,22 @@ var supportActivityLoaded = false;
 
 function toggleModal() {
   var modal = document.getElementById("support-modal");
-  modal.classList.toggle("hidden");
-  if (!modal.classList.contains("hidden") && !supportActivityLoaded) {
-    supportActivityLoaded = true;
-    loadSupportActivity();
+  var open = modal.classList.toggle("hidden") === false;
+  if (open) {
+    document.getElementById("copyInput").focus();
+    if (!supportActivityLoaded) {
+      supportActivityLoaded = true;
+      loadSupportActivity();
+    }
   }
 }
+
+document.addEventListener("keydown", function (event) {
+  var modal = document.getElementById("support-modal");
+  if (event.key === "Escape" && !modal.classList.contains("hidden")) {
+    toggleModal();
+  }
+});
 
 function copyText() {
   var copyText = document.getElementById("copyInput");
