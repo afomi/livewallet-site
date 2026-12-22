@@ -8,6 +8,8 @@ The book is produced in `~/workspace/bitcoin-book` (LaTeX, `build.sh`) and read 
 This repo holds the sales page (`/book/`, with `/bitcoin-book` redirecting to it), the homepage promotion, and the two cover images.
 Changes to what a buyer sees happen here; changes to the book's content or its web edition happen there.
 
+Ruby is pinned to the minor version (4.0), not an exact patch, in three places that move together: `Gemfile`, `.github/workflows/build-and-deploy.yml` and `README.md`.
+
 ## Image sources
 
 The pages reference the `.webp` files in `assets/images/`.
