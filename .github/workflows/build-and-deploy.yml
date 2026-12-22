@@ -9,6 +9,10 @@ on:
   # Allows you to run this workflow manually from the Actions tab
   workflow_dispatch:
 
+# The build job only reads the repository; the pages job asks for what it needs.
+permissions:
+  contents: read
+
 env:
   # Install gems exactly as Gemfile.lock pins them; fail rather than re-resolve.
   BUNDLE_FROZEN: "true"
@@ -49,3 +53,28 @@ jobs:
       run: aws s3 sync ./_site/ s3://${{ secrets.AWS_S3_BUCKET_NAME }} --acl public-read --delete --cache-control max-age=604800
     - name: "Create AWS Cloudfront Invalidation"
       run: aws cloudfront create-invalidation --distribution-id ${{ secrets.AWS_CLOUDFRONT_DISTRIBUTION_ID }} --paths "/*"
+    # The same build goes to both hosts while livewallet.app moves from
+    # S3 + CloudFront to GitHub Pages. The pages job below publishes this artifact.
+    # It runs after the S3 steps so it cannot hold up the current host.
+    - name: "Upload GitHub Pages artifact"
+      uses: actions/upload-pages-artifact@v5
+      with:
+        path: _site
+
+  pages:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    # Let a running deployment finish; a newer push queues behind it.
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+    - name: "Deploy to GitHub Pages"
+      id: deployment
+      uses: actions/deploy-pages@v5
