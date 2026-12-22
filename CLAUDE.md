@@ -39,3 +39,4 @@ Keep the `width` and `height` attributes on the `<img>` tags in sync with the fi
 
 Give every page a trailing-slash `permalink:` (`/book/`, `/bitcoin-book/`).
 The S3 website endpoint serves `book/index.html` at `/book/` but does not map `/book` to `book.html`.
+The one exception is `404.html`, which keeps its filename so a CloudFront custom error response can point at `/404.html`.
