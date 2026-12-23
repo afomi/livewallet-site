@@ -1,4 +1,6 @@
-## Deploy Jekyll to S3 using GitHub Actions
+## livewallet.app
+
+Jekyll site for livewallet.app, deployed to GitHub Pages by GitHub Actions on push to `main`.
 
 Use Ruby 4.0 and Node.js 20 or newer (CI uses Node.js 22).
 
