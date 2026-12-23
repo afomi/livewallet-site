@@ -47,7 +47,6 @@ jobs:
         JEKYLL_PAT: ${{ secrets.JEKYLL_PAT }}
         JEKYLL_ENV: production
         GOOGLE_ANALYTICS_CODE: ${{ secrets.GOOGLE_ANALYTICS_CODE }}
-        WEBSITE_URL: ${{ secrets.WEBSITE_URL }}
     # The pages job below publishes this artifact to livewallet.app.
     - name: "Upload GitHub Pages artifact"
       uses: actions/upload-pages-artifact@v5
