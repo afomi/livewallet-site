@@ -1,0 +1,18 @@
+@import "tailwindcss" source(none);
+
+/* Sources are relative to this file. Add an entry when a new directory of page templates appears. */
+@source "../_drafts/**/*.{html,md}";
+@source "../_includes/**/*.html";
+@source "../_layouts/**/*.html";
+@source "../_plugins/**/*.rb";
+@source "../_posts/**/*.{html,md}";
+@source "../*.md";
+@source "../*.html";
+@source not "../settlement.html";
+
+/* A table-of-contents bullet lit up by hovering its `term` tag link in the bridge section (assets/js/bridge.js). */
+@layer components {
+  #tutorial li[data-notebook].is-active {
+    @apply bg-orange-100 ring-1 ring-orange-300;
+  }
+}

@@ -2,18 +2,17 @@
   "name": "s3-jekyll",
   "version": "1.0.0",
   "description": "jekyll with tailwind to s3 via github actions",
-  "main": "postcss.config.js",
   "dependencies": {
-    "@tailwindcss/postcss": "^4.3.3",
-    "postcss": "^8.5.28",
+    "@tailwindcss/cli": "^4.3.5",
     "tailwindcss": "^4.3.3"
   },
-  "devDependencies": {},
   "engines": {
     "node": ">=20"
   },
   "scripts": {
-    "build": "JEKYLL_ENV=production bundle exec jekyll build",
+    "build:css": "tailwindcss -i _tailwind/main.css -o assets/css/main.css --minify",
+    "build": "npm run build:css && JEKYLL_ENV=production bundle exec jekyll build",
+    "dev:css": "tailwindcss -i _tailwind/main.css -o assets/css/main.css --watch",
     "dev": "bundle exec jekyll serve"
   },
   "repository": {

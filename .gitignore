@@ -1,3 +1,5 @@
 .DS_Store
 /node_modules/
 _site/
+# Compiled by the Tailwind CLI from _tailwind/main.css.
+/assets/css/main.css
