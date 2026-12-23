@@ -4,16 +4,9 @@ title: "LiveWallet"
 description: "Learn Bitcoin by using Bitcoin with LiveWallet, a hands-on Elixir Livebook tutorial for creating wallets and exploring the Bitcoin SV ledger."
 lang: "en-US"
 
-plugins:
-  - jekyll-postcss
-
-postcss:
-  cache: false
-
 exclude:
   - package.json
   - package-lock.json
-  - postcss.config.js
 
 # The LiveWallet notebooks. Links on the homepage are built from this.
 livewallet_repo: "https://github.com/afomi/livewallet"

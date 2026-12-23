@@ -41,12 +41,14 @@ jobs:
         gem install jekyll
         bundle config path vendor/bundle
         bundle install --jobs 4 --retry 3
+    # Jekyll copies the compiled stylesheet, so it is built first.
+    - name: "Build CSS"
+      run: npm run build:css
     - name: "Build Site"
       run: bundle exec jekyll build
       env:
         JEKYLL_PAT: ${{ secrets.JEKYLL_PAT }}
         JEKYLL_ENV: production
-        NODE_ENV: production
         GOOGLE_ANALYTICS_CODE: ${{ secrets.GOOGLE_ANALYTICS_CODE }}
         WEBSITE_URL: ${{ secrets.WEBSITE_URL }}
     - name: "Deploy to AWS S3"
