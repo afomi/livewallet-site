@@ -2,19 +2,20 @@
 
 Jekyll site for livewallet.app, deployed to GitHub Pages by GitHub Actions on push to `main`.
 
-Use Ruby 4.0 and Node.js 20 or newer (CI uses Node.js 22).
+Use Ruby 4.0.
+Tailwind is the one shared copy on the machine, not a project dependency: `brew install tailwindcss`.
 
 ```sh
 bundle install
-npm ci
-npm run build   # Build the CSS, then the production site in _site/
+bin/css                                          # Build assets/css/main.css
+JEKYLL_ENV=production bundle exec jekyll build   # Build the production site in _site/
 ```
 
-For local work, run `npm run dev:css` beside `npm run dev`: the first rebuilds the CSS on change, the second serves the site with Jekyll.
+For local work, run `bin/css --watch` beside `bundle exec jekyll serve`: the first rebuilds the CSS on change, the second serves the site.
 
-Tailwind CSS 4 is compiled by its own CLI (`@tailwindcss/cli`); there is no PostCSS step.
-`npm run build:css` reads `_tailwind/main.css` and writes `assets/css/main.css`, which is gitignored and which Jekyll copies unchanged.
-Run it before `bundle exec jekyll build`; a build without it has no stylesheet.
+`bin/css` reads `_tailwind/main.css` and writes `assets/css/main.css`, which is committed and which Jekyll copies unchanged.
+The deploy never runs Tailwind or npm, so run `bin/css` after changing a template or `_tailwind/main.css`, and commit `main.css` with that change.
+A class added to a page without a rebuild has no styles on the live site.
 Edit `_tailwind/main.css` to configure Tailwind and register template sources.
 Its `@source` paths are relative to that file.
 Generated output and dependencies are not scanned; add an `@source` entry when adding a new directory of page templates.

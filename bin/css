@@ -1,0 +1,52 @@
+#!/usr/bin/env bash
+# Builds assets/css/main.css from _tailwind/main.css.
+#
+# The built file is committed. The deploy copies it and never runs Tailwind,
+# so run this after any change to a template or to _tailwind/main.css, and commit
+# the result with it.
+#
+#   bin/css            build once, minified
+#   bin/css --watch    rebuild on every change while you work
+#
+# Tailwind is the one shared copy on this machine, not a project dependency:
+#   brew install tailwindcss
+# To use a different copy, set TAILWINDCSS to its path.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+
+INPUT=_tailwind/main.css
+OUTPUT=assets/css/main.css
+
+# Look for Homebrew's copy by path. A bare `tailwindcss` can resolve to an
+# older one that a Ruby gem put earlier on the PATH.
+tailwind="${TAILWINDCSS:-}"
+if [ -z "$tailwind" ]; then
+  for candidate in /opt/homebrew/bin/tailwindcss /usr/local/bin/tailwindcss /home/linuxbrew/.linuxbrew/bin/tailwindcss; do
+    if [ -x "$candidate" ]; then
+      tailwind="$candidate"
+      break
+    fi
+  done
+fi
+if [ -z "$tailwind" ] || [ ! -x "$tailwind" ]; then
+  echo "Tailwind isn't installed. Run: brew install tailwindcss (or set TAILWINDCSS to its path)." >&2
+  exit 1
+fi
+
+version="$("$tailwind" --help 2>&1 | grep -o -m1 'tailwindcss v[0-9][0-9.]*' || true)"
+case "$version" in
+  "tailwindcss v4."*) ;;
+  *)
+    echo "This site needs Tailwind 4; $tailwind reports '${version:-no version}'." >&2
+    exit 1
+    ;;
+esac
+
+"$tailwind" -i "$INPUT" -o "$OUTPUT" --minify "$@"
+
+# Don't trust the exit code alone: check the stylesheet is really there.
+if [ ! -s "$OUTPUT" ] || ! head -c 200 "$OUTPUT" | grep -q "tailwindcss v4"; then
+  echo "Build failed: $OUTPUT is missing, empty, or not Tailwind output." >&2
+  exit 1
+fi
+echo "Built $OUTPUT ($(wc -c < "$OUTPUT" | tr -d ' ') bytes) with $version."

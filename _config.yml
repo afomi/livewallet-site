@@ -5,8 +5,7 @@ description: "Learn Bitcoin by using Bitcoin with LiveWallet, a hands-on Elixir 
 lang: "en-US"
 
 exclude:
-  - package.json
-  - package-lock.json
+  - bin
 
 # The LiveWallet notebooks. Links on the homepage are built from this.
 livewallet_repo: "https://github.com/afomi/livewallet"
