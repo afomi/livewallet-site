@@ -4,6 +4,10 @@ title: "LiveWallet"
 description: "Learn Bitcoin by using Bitcoin with LiveWallet, a hands-on Elixir Livebook tutorial for creating wallets and exploring the Bitcoin SV ledger."
 lang: "en-US"
 
+# Google Analytics measurement ID. It is printed on every page, so it is not a secret.
+# The layout adds the tag only when JEKYLL_ENV is production.
+google_analytics_code: "G-25GQX0GSWW"
+
 exclude:
   - bin
 
