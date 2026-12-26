@@ -25,6 +25,3 @@ Use complete class names in Liquid templates so Tailwind can detect them.
 
 See the [Tailwind 4 upgrade guide](https://tailwindcss.com/docs/upgrade-guide)
 for utility changes and supported browsers.
-
-* See the [wiki](https://github.com/afomi/jekyll-with-tailwind-to-s3-via-github-actions/wiki) for instructions
-* See https://jekyll.afomi.com/ for the results
