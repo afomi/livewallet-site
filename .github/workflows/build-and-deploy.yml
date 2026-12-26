@@ -27,18 +27,12 @@ jobs:
       uses: ruby/setup-ruby@v1
       with:
         ruby-version: "4.0"
+        # Installs the gems from Gemfile.lock and caches them.
         bundler-cache: true
-    - name: Install dependencies
-      run: |
-        gem install bundler
-        gem install jekyll
-        bundle config path vendor/bundle
-        bundle install --jobs 4 --retry 3
     # assets/css/main.css is committed (built with bin/css), so there is no CSS step.
     - name: "Build Site"
       run: bundle exec jekyll build
       env:
-        JEKYLL_PAT: ${{ secrets.JEKYLL_PAT }}
         JEKYLL_ENV: production
         GOOGLE_ANALYTICS_CODE: ${{ secrets.GOOGLE_ANALYTICS_CODE }}
     # The pages job below publishes this artifact to livewallet.app.
