@@ -1,2 +1,5 @@
 .DS_Store
 _site/
+
+# Claude Code session files stay local.
+.claude/
