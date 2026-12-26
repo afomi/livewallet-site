@@ -18,7 +18,7 @@ The deploy never runs Tailwind or npm, so run `bin/css` after changing a templat
 A class added to a page without a rebuild has no styles on the live site.
 Edit `_tailwind/main.css` to configure Tailwind and register template sources.
 Its `@source` paths are relative to that file.
-Generated output and dependencies are not scanned; add an `@source` entry when adding a new directory of page templates.
+Generated output and dependencies are not scanned; add an `@source` entry when adding a new directory of page templates or a new Markdown page in the root.
 Use complete class names in Liquid templates so Tailwind can detect them.
 
 See the [Tailwind 4 upgrade guide](https://tailwindcss.com/docs/upgrade-guide)
