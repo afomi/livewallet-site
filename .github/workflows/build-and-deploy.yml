@@ -18,13 +18,14 @@ env:
   BUNDLE_FROZEN: "true"
 
 # A workflow run is made up of one or more jobs that can run sequentially or in parallel
+# Actions are pinned to a commit, with the release in a comment; Dependabot moves both together.
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-    - uses: actions/checkout@v7
+    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
     - name: Set up Ruby
-      uses: ruby/setup-ruby@v1
+      uses: ruby/setup-ruby@d04e0ade5751d863a3a446549819cebffb0a6973 # v1.349.0
       with:
         ruby-version: "4.0"
         # Installs the gems from Gemfile.lock and caches them.
@@ -37,7 +38,7 @@ jobs:
         GOOGLE_ANALYTICS_CODE: ${{ secrets.GOOGLE_ANALYTICS_CODE }}
     # The pages job below publishes this artifact to livewallet.app.
     - name: "Upload GitHub Pages artifact"
-      uses: actions/upload-pages-artifact@v5
+      uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
       with:
         path: _site
 
@@ -57,4 +58,4 @@ jobs:
     steps:
     - name: "Deploy to GitHub Pages"
       id: deployment
-      uses: actions/deploy-pages@v5
+      uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
