@@ -16,6 +16,8 @@ For local work, run `bin/css --watch` beside `bundle exec jekyll serve`: the fir
 `bin/css` reads `_tailwind/main.css` and writes `assets/css/main.css`, which is committed and which Jekyll copies unchanged.
 The deploy never runs Tailwind or npm, so run `bin/css` after changing a template or `_tailwind/main.css`, and commit `main.css` with that change.
 A class added to a page without a rebuild has no styles on the live site.
+A pre-commit hook guards this: it runs `bin/css` and stops the commit when `main.css` differs from what is staged.
+Turn it on once per clone with `git config core.hooksPath .githooks`.
 Edit `_tailwind/main.css` to configure Tailwind and register template sources.
 Its `@source` paths are relative to that file.
 Generated output and dependencies are not scanned; add an `@source` entry when adding a new directory of page templates or a new Markdown page in the root.

@@ -1,0 +1,19 @@
+#!/usr/bin/env bash
+# Rebuilds assets/css/main.css and stops the commit when the build differs from what is staged.
+#
+# The deploy copies the committed stylesheet and never runs Tailwind, so a template
+# change committed without a rebuild ships a page with missing styles.
+#
+# Turn it on once per clone:
+#   git config core.hooksPath .githooks
+set -euo pipefail
+cd "$(git rev-parse --show-toplevel)"
+
+# bin/css reports its own failures (Tailwind missing, wrong version, empty output) on stderr.
+bin/css > /dev/null
+
+if ! git diff --quiet -- assets/css/main.css; then
+  echo "assets/css/main.css changed when bin/css rebuilt it." >&2
+  echo "Stage it and commit again: git add assets/css/main.css" >&2
+  exit 1
+fi
