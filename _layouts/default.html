@@ -235,10 +235,24 @@
           <div
             class="mt-12 flex flex-col gap-3 border-t border-gray-200 pt-8 text-xs/6 text-gray-500 sm:flex-row sm:items-center sm:justify-between"
           >
-            <p>
-              © {{ site.time | date: "%Y" }} Ryan Wold.
-              Published by Civic Studio.
-            </p>
+            <div>
+              <p>
+                © {{ site.time | date: "%Y" }} Ryan Wold.
+                Published by Civic Studio.
+              </p>
+              <p>
+                Text and illustrations
+                <a
+                  href="https://creativecommons.org/licenses/by-sa/4.0/"
+                  class="underline hover:text-gray-900"
+                >CC BY-SA 4.0</a>, code
+                <a
+                  href="{{ site.livewallet_repo }}/blob/main/CODE-LICENSE.md"
+                  class="underline hover:text-gray-900"
+                >MIT</a>.
+                The LiveWallet name and logo are not covered by either license.
+              </p>
+            </div>
             <p>
               Every notebook runs on testnet first.
               Mainnet is an explicit opt-in.
