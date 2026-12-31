@@ -1,18 +1,27 @@
 # The LiveWallet notebooks, one entry per .livemd file.
 # Mirrors ~/workspace/livewallet/table-of-contents.livemd: same order, same one-line descriptions.
 # `key` is the identifier the {% term %} tag and the TOC bullets share.
+# `chapters` lists the chapters of Using Bitcoin whose "Try it" points at the notebook; `slug` is the chapter's path under using-bitcoin.com/book/.
 
 - key: seed-and-wallet
   track: wallet
   path: wallet/seed-and-wallet.livemd
   title: Seed and Wallet
   description: generate a seed phrase and turn it into a wallet.
+  chapters:
+    - slug: wallets
+      title: Wallets
+    - slug: seed-and-recovery
+      title: Seed And Recovery
 
 - key: keys-and-addresses
   track: wallet
   path: wallet/keys-and-addresses.livemd
   title: Keys and Addresses
   description: derive many keys from one seed and make one reachable.
+  chapters:
+    - slug: wallets
+      title: Wallets
 
 - key: mnemonic-and-derivation
   track: wallet
@@ -31,18 +40,29 @@
   path: transactions/receive.livemd
   title: Receive Bitcoin
   description: watch value arrive at an address you control.
+  chapters:
+    - slug: first-transaction
+      title: First Transaction
 
 - key: verify-on-chain
   track: transactions
   path: transactions/verify-on-chain.livemd
   title: Verify On-Chain
   description: read a transaction's inputs and outputs from the API.
+  chapters:
+    - slug: what-bitcoin-is
+      title: What Bitcoin Is
+    - slug: after-the-first-send
+      title: After The First Send
 
 - key: send
   track: transactions
   path: transactions/send.livemd
   title: Send a Transaction
   description: build, sign and broadcast by hand.
+  chapters:
+    - slug: first-transaction
+      title: First Transaction
 
 - key: order-lock
   track: transactions

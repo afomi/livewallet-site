@@ -2,6 +2,7 @@
   The notebooks of one track, from _data/notebooks.yml.
   Usage: {% include notebook-list.html track="wallet" %}
   Each bullet carries data-notebook="<key>" so a `term` tag link in the prose can highlight it.
+  A notebook with `chapters` also links to those chapters of Using Bitcoin.
 {% endcomment %}
 {% assign track_notebooks = site.data.notebooks | where: "track", include.track %}
 <ul
@@ -19,6 +20,19 @@
         class="font-semibold text-gray-900 hover:text-orange-700"
       >{{ notebook.title }}</a>:
       {{ notebook.description }}
+      {% if notebook.chapters %}
+      <span
+        class="block text-sm/6 text-gray-500"
+      >
+        In the book:
+        {% for chapter in notebook.chapters %}
+        <a
+          href="https://using-bitcoin.com/book/{{ chapter.slug }}/"
+          class="underline decoration-gray-300 underline-offset-2 hover:text-orange-700 hover:decoration-orange-300"
+        >{{ chapter.title }}</a>{% unless forloop.last %},{% endunless %}
+        {% endfor %}
+      </span>
+      {% endif %}
     </span>
     <code
       class="shrink-0 font-mono text-xs/6 text-gray-400"
